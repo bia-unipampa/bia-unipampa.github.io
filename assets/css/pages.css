@@ -328,3 +328,59 @@ a.tile .tile__go { display: inline-block; margin-top: 14px; font-family: var(--f
 
 .tile--wide { grid-column: span 2; }
 @media (max-width: 720px) { .tile--wide { grid-column: auto; } }
+
+/* ----- destaque "Explore Alegrete e Região" (alegrete.html) ----- */
+.explore {
+  --sun: #ffb547; --sunset: #fb3b5c;
+  position: relative; isolation: isolate;
+  display: flex; align-items: center; gap: clamp(16px, 3vw, 28px);
+  margin-top: 30px; max-width: 760px;
+  padding: clamp(20px, 3vw, 28px) clamp(20px, 3.4vw, 34px);
+  border-radius: var(--radius-lg); color: var(--ink);
+  background: linear-gradient(120deg, rgba(255,181,71,0.16), rgba(251,59,92,0.12) 55%, rgba(217,70,239,0.12));
+  box-shadow: 0 22px 60px -22px rgba(251,59,92,0.55), 0 0 0 1px rgba(255,255,255,0.06) inset;
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+}
+.explore::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; padding: 2px; border-radius: inherit;
+  background: linear-gradient(120deg, var(--sun), var(--sunset), var(--magenta), var(--cyan), var(--sun));
+  background-size: 300% 100%; animation: explore-border 6s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.explore:hover { transform: translateY(-4px); box-shadow: 0 30px 70px -20px rgba(255,181,71,0.6), 0 0 0 1px rgba(255,255,255,0.12) inset; }
+.explore__ico {
+  flex: none; display: grid; place-items: center;
+  width: clamp(56px, 8vw, 72px); height: clamp(56px, 8vw, 72px); border-radius: 50%;
+  font-size: clamp(1.8rem, 4vw, 2.3rem);
+  background: radial-gradient(circle at 35% 30%, rgba(255,181,71,0.45), rgba(251,59,92,0.25) 70%);
+  box-shadow: 0 0 30px -6px rgba(255,181,71,0.7);
+  animation: explore-spin 8s var(--ease) infinite;
+}
+.explore__txt { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.explore__pre { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sun); }
+.explore__title {
+  font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05;
+  font-size: clamp(1.5rem, 3.6vw, 2.3rem);
+  background: linear-gradient(100deg, #fff 10%, var(--sun) 55%, var(--sunset));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.explore__desc { color: var(--ink-soft); font-size: clamp(0.95rem, 1.4vw, 1.05rem); }
+.explore__go {
+  flex: none; margin-left: auto; display: grid; place-items: center;
+  width: 52px; height: 52px; border-radius: 50%; font-size: 1.6rem; font-weight: 800; line-height: 1;
+  color: #04060b; background: linear-gradient(120deg, var(--sun), var(--sunset));
+  transition: transform 0.45s var(--ease);
+}
+.explore:hover .explore__go { transform: translateX(6px); }
+.explore:focus-visible { outline: 2px solid var(--sun); outline-offset: 4px; }
+@keyframes explore-border { to { background-position: 300% 0; } }
+@keyframes explore-spin { 0%, 70% { transform: rotate(0); } 85% { transform: rotate(-25deg); } 100% { transform: rotate(0); } }
+@media (max-width: 560px) {
+  .explore { align-items: flex-start; }
+  .explore__ico { width: 48px; height: 48px; font-size: 1.5rem; }
+  .explore__go { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .explore::before, .explore__ico { animation: none; }
+}

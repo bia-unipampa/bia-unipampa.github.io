@@ -44,6 +44,7 @@
       <a href="#top" data-i18n="nav.home" aria-current="page"></a>
       <a href="matriz.html" data-i18n="nav.matrix"></a>
       <a href="grade.html" data-i18n="nav.grade"></a>
+      <a href="ppc/index.html" data-i18n="nav.ppc"></a>
       <a href="mercado.html" data-i18n="nav.market"></a>
       <a href="inovacao.html" data-i18n="nav.innovation"></a>
       <a href="por-que-bia.html" data-i18n="nav.why"></a>
@@ -54,12 +55,12 @@
 
     <div class="nav__right">
       <div class="langswitch" role="group" aria-label="Idioma / Language">
-        <button data-lang="pt" class="is-active">PT</button>
-        <button data-lang="es">ES</button>
-        <button data-lang="en">EN</button>
+        <button type="button" data-lang="pt" class="is-active">PT</button>
+        <button type="button" data-lang="es">ES</button>
+        <button type="button" data-lang="en">EN</button>
       </div>
       <a class="btn btn--solid nav__cta" href="#ingresso" data-i18n="nav.cta"></a>
-      <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false">
+      <button type="button" class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -88,7 +89,7 @@
           <div class="stat reveal"><dt class="stat__num" data-i18n="hero.stat4v"></dt><dd data-i18n="hero.stat4"></dd></div>
         </dl>
       </div>
-      <a href="#diferenciais" class="hero__scroll" aria-hidden="true"><span data-i18n="hero.scroll"></span><i></i></a>
+      <a href="#diferenciais" class="hero__scroll" aria-hidden="true" tabindex="-1"><span data-i18n="hero.scroll"></span><i></i></a>
     </section>
 
     <!-- ===================== TRANSFORMAÇÃO / MANIFESTO ===================== -->
@@ -148,6 +149,7 @@
           <a class="explore__card reveal" href="inovacao.html"><span class="explore__ico" aria-hidden="true">🚀</span><h3 data-i18n="explore.c4.t"></h3><p data-i18n="explore.c4.d"></p><span class="explore__go" data-i18n="explore.go"></span></a>
           <a class="explore__card explore__card--accent reveal" href="por-que-bia.html"><span class="explore__ico" aria-hidden="true">⚡</span><h3 data-i18n="explore.c5.t"></h3><p data-i18n="explore.c5.d"></p><span class="explore__go" data-i18n="explore.go"></span></a>
           <a class="explore__card reveal" href="alegrete.html"><span class="explore__ico" aria-hidden="true">🧉</span><h3 data-i18n="explore.c6.t"></h3><p data-i18n="explore.c6.d"></p><span class="explore__go" data-i18n="explore.go"></span></a>
+          <a class="explore__card explore__card--wide reveal" href="ppc/index.html"><span class="explore__ico" aria-hidden="true">📘</span><h3 data-i18n="explore.c9.t"></h3><p data-i18n="explore.c9.d"></p><span class="explore__go" data-i18n="explore.go"></span></a>
           <a class="explore__card explore__card--wide reveal" href="escolas/index.html"><span class="explore__ico" aria-hidden="true">🏫</span><h3 data-i18n="explore.c7.t"></h3><p data-i18n="explore.c7.d"></p><span class="explore__go" data-i18n="explore.go"></span></a>
           <a class="explore__card explore__card--wide reveal" href="feito-com-ia/index.html"><span class="explore__ico" aria-hidden="true">🎶</span><h3 data-i18n="explore.c8.t"></h3><p data-i18n="explore.c8.d"></p><span class="explore__go" data-i18n="explore.go"></span></a>
         </div>
@@ -350,6 +352,7 @@
         <h4 data-i18n="footer.explore"></h4>
         <a href="matriz.html" data-i18n="explore.c1.t"></a>
         <a href="grade.html" data-i18n="explore.c2.t"></a>
+        <a href="ppc/index.html" data-i18n="explore.c9.t"></a>
         <a href="mercado.html" data-i18n="explore.c3.t"></a>
         <a href="inovacao.html" data-i18n="explore.c4.t"></a>
         <a href="por-que-bia.html" data-i18n="explore.c5.t"></a>
@@ -381,7 +384,7 @@
   <div class="modal" id="modal" hidden>
     <div class="modal__backdrop" data-close></div>
     <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal__close" data-close aria-label="">✕</button>
+      <button type="button" class="modal__close" data-close aria-label="Fechar">✕</button>
       <span class="modal__axis" id="modalAxis"></span>
       <h3 class="modal__title" id="modalTitle"></h3>
       <p class="modal__desc" id="modalDesc"></p>

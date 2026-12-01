@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PPC do BIA · BIA · UNIPAMPA</title>
+  <meta name="description" content="O Projeto Pedagógico do Bacharelado em Inteligência Artificial da UNIPAMPA (v1.6) em um mapa navegável: disciplinas, ementas, horas, regras e o PDF completo." />
+  <meta name="theme-color" content="#06070d" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PPC do BIA · BIA · UNIPAMPA" />
+  <meta property="og:description" content="O Projeto Pedagógico do Bacharelado em Inteligência Artificial da UNIPAMPA (v1.6) em um mapa navegável: disciplinas, ementas, horas, regras e o PDF completo." />
+  <meta property="og:image" content="../assets/img/og-image.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <link rel="stylesheet" href="../assets/css/pages.css" />
+
+  <!-- Umami analytics (sem cookies, compatível com a LGPD) -->
+  <script defer src="https://stats-bia.iotedu.org/script.js" data-website-id="42daa7a0-8da8-4c04-96aa-3e7dc8e12986"></script>
+</head>
+<body>
+  <canvas id="neural" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html" aria-label="BIA — início">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28"><circle cx="8" cy="9" r="3"/><circle cx="24" cy="7" r="2.4"/><circle cx="25" cy="22" r="3"/><circle cx="9" cy="24" r="2.6"/><circle cx="16" cy="16" r="2.2"/><path d="M8 9 16 16M24 7 16 16M25 22 16 16M9 24 16 16M8 9 24 7M25 22 9 24"/></svg>
+      </span>
+      <span class="brand__text">BIA</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Navegação principal">
+      <a href="../index.html">Início</a>
+      <a href="../matriz.html">Matriz</a>
+      <a href="../grade.html">Monte sua grade</a>
+      <a href="index.html" aria-current="page">PPC</a>
+      <a href="../mercado.html">Mercado</a>
+      <a href="../inovacao.html">Inovação</a>
+      <a href="../por-que-bia.html">Por que o BIA</a>
+      <a href="../alegrete.html">Por que Alegrete</a>
+      <a href="../escolas/index.html">Escolas</a>
+      <a href="../feito-com-ia/index.html">Feito com IA</a>
+    </nav>
+
+    <div class="nav__right">
+      <a class="btn btn--solid nav__cta" href="../index.html#ingresso">Quero estudar</a>
+      <button type="button" class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="phero">
+      <div class="wrap">
+        <p class="phero__crumb"><a href="../index.html">BIA</a> / PPC</p>
+        <h1 class="phero__title reveal">O PPC do BIA, <em>sem precisar ler 261 páginas</em>.</h1>
+        <p class="phero__lead reveal">O Projeto Pedagógico do Curso é o documento que define <strong>tudo</strong> no Bacharelado em Inteligência Artificial: disciplinas, horas, regras, TCC, extensão e quem decide o quê. Aqui está o essencial da versão 1.6, em um mapa que você explora com um toque, e o PDF completo para quando precisar do detalhe.</p>
+        <div class="phero__actions reveal">
+          <a class="btn btn--solid" href="PDFs/ppc_bia_v16.pdf" target="_blank" rel="noopener">Baixar o PPC v1.6 (PDF, 4,5 MB)</a>
+          <a class="btn btn--ghost" href="trilha.html">Sou estudante</a>
+          <a class="btn btn--ghost" href="papeis.html">Sou docente ou gestor(a)</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="psub" aria-label="Seções do PPC">
+      <div class="wrap psub__in">
+        <a href="index.html">Visão geral e mapa</a>
+        <a href="trilha.html">Trilha do aluno</a>
+        <a href="integralizacao.html">Integralização</a>
+        <a href="papeis.html">Guia por papel</a>
+        <a class="psub__pdf" href="PDFs/ppc_bia_v16.pdf" target="_blank" rel="noopener">PDF v1.6 ↓</a>
+      </div>
+    </nav>
+
+    <!-- ===================== NÚMEROS ===================== -->
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="grid grid--4">
+          <div class="bignum reveal"><span class="bignum__n">3.210 h</span><span class="bignum__d">de carga horária total, em 8 semestres (máximo de 16)</span><a class="bignum__src" href="PDFs/ppc_bia_v16.pdf#page=37" target="_blank" rel="noopener">PPC v1.6, Tabela 2</a></div>
+          <div class="bignum reveal"><span class="bignum__n">33 + 25</span><span class="bignum__d">componentes obrigatórios e eletivas à escolha</span><a class="bignum__src" href="PDFs/ppc_bia_v16.pdf#page=42" target="_blank" rel="noopener">PPC v1.6, Tabelas 3 e 7</a></div>
+          <div class="bignum reveal"><span class="bignum__n">330 h</span><span class="bignum__d">de extensão (10,28% do curso), com a comunidade</span><a class="bignum__src" href="PDFs/ppc_bia_v16.pdf#page=53" target="_blank" rel="noopener">PPC v1.6, seção 2.4.7</a></div>
+          <div class="bignum reveal"><span class="bignum__n">50 vagas</span><span class="bignum__d">por ano, via SiSU; início em 07/03/2027</span><a class="bignum__src" href="PDFs/ppc_bia_v16.pdf#page=12" target="_blank" rel="noopener">PPC v1.6, identificação</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BUSCA ===================== -->
+    <section class="section section--tight" style="padding-top:0">
+      <div class="wrap">
+        <div class="busca reveal">
+          <label class="busca__label" for="buscaPPC">Pergunte ao PPC</label>
+          <input id="buscaPPC" type="search" autocomplete="off" placeholder="Ex.: TCC, extensão, inglês, robótica, láurea, banca…" />
+          <ul class="busca__res" id="buscaRes" aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MAPA DO CURRÍCULO ===================== -->
+    <section class="section section--tight" id="mapa">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <span class="kicker">Mapa navegável</span>
+          <h2 class="section__title">O curso inteiro em <em>uma tela</em>.</h2>
+          <p class="section__lead">Cada caixa é um componente. Toque para ler a ementa, os objetivos e a bibliografia. Filtre por eixo, destaque extensão ou EaD, ou procure um tema.</p>
+        </div>
+        <div class="mtools reveal">
+          <div class="chips" role="group" id="mapaEixos" aria-label="Filtrar por eixo"></div>
+          <div class="mtools__row">
+            <div class="chips" role="group" id="mapaDestaque" aria-label="Destacar">
+              <button type="button" class="chip" aria-pressed="false" data-d="ext" style="--c:var(--cp)">Onde tem extensão</button>
+              <button type="button" class="chip" aria-pressed="false" data-d="ead" style="--c:var(--cg)">Onde tem EaD</button>
+            </div>
+            <label class="visually-hidden" for="mapaSbc">Eixo da SBC</label>
+            <select id="mapaSbc" class="mtools__sel"></select>
+            <label class="visually-hidden" for="mapaBusca">Procurar no mapa</label>
+            <input id="mapaBusca" class="mtools__sel" type="search" placeholder="Procurar no mapa (ex.: redes neurais)" />
+          </div>
+          <p class="mtools__status" id="mapaStatus" aria-live="polite"></p>
+        </div>
+        <div class="mapa reveal">
+          <div class="mapa__grid" id="mapaGrid"></div>
+          <div class="mapa__spinewrap">
+            <p class="mapa__spinelabel">Eixo de projetos · Resolução de Problemas (ABP) até o TCC</p>
+            <div class="mapa__spine" id="mapaSpine"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ELETIVAS ===================== -->
+    <section class="section section--tight" id="eletivas">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <span class="kicker">Eletivas (CCCGs)</span>
+          <h2 class="section__title">240 h para você <em>escolher o rumo</em>.</h2>
+          <p class="section__lead">A Comissão de Curso pode criar novas eletivas sem reforma curricular. Disciplinas de outros cursos também podem ser aproveitadas, se a Comissão aprovar.</p>
+        </div>
+        <div class="chips reveal" role="group" id="eletivasChips" aria-label="Filtrar eletivas por área"></div>
+        <div class="eletivas reveal" id="eletivasGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== HORAS ===================== -->
+    <section class="section section--tight" id="horas">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <span class="kicker">Como fecham as 3.210 h</span>
+          <h2 class="section__title">Seis blocos, <em>uma formatura</em>.</h2>
+        </div>
+        <div class="hbar reveal" id="horasBar" role="img" aria-label="Composição das 3.210 horas do curso"></div>
+        <ul class="hleg reveal" id="horasLegenda"></ul>
+        <p class="note">Fonte: <a href="PDFs/ppc_bia_v16.pdf#page=37" target="_blank" rel="noopener">PPC v1.6, Tabela 2</a>. Toda a carga é em hora-relógio; 15 h equivalem a 1 crédito.</p>
+      </div>
+    </section>
+
+    <!-- ===================== MAPA DO DOCUMENTO ===================== -->
+    <section class="section section--tight" id="documento">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <span class="kicker">Mapa do documento</span>
+          <h2 class="section__title">Precisa do detalhe? <em>Vá direto à página.</em></h2>
+          <p class="section__lead">Escolha uma parte do PPC e abra o PDF exatamente na seção certa.</p>
+        </div>
+        <div class="dmap reveal" id="docMapa">
+          <div class="dmap__root"><b>PPC v1.6</b><span>261 páginas</span></div>
+          <div class="dmap__branches" id="docRamos" role="tablist" aria-label="Partes do PPC"></div>
+          <div class="dpanel" id="docPainel" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EGRESSO ===================== -->
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <span class="kicker">Perfil do egresso</span>
+          <h2 class="section__title">Onde quem se forma <em>pode atuar</em>.</h2>
+        </div>
+        <div class="grid grid--3">
+          <div class="tile reveal" style="--c:var(--ia)"><span class="tile__tag">Desenvolvimento</span><h3>Soluções com IA</h3><p>Em empresas, órgãos públicos, centros de pesquisa e startups, automatizando e inovando processos.</p></div>
+          <div class="tile reveal" style="--c:var(--cyan)"><span class="tile__tag">Gestão</span><h3>Projetos e equipes</h3><p>Concepção, implantação e monitoramento de sistemas inteligentes em qualquer setor.</p></div>
+          <div class="tile reveal" style="--c:var(--cp)"><span class="tile__tag">Consultoria</span><h3>Estratégia em IA</h3><p>Integração de IA, análise de dados e melhoria contínua com base em qualidade e desempenho.</p></div>
+          <div class="tile reveal" style="--c:var(--fm)"><span class="tile__tag">Pesquisa</span><h3>Ciência de ponta</h3><p>Laboratórios, universidades e empresas em IA, ciência de dados, robótica e sistemas autônomos.</p></div>
+          <div class="tile reveal" style="--c:var(--pi)"><span class="tile__tag">Empreendedorismo</span><h3>Negócios inovadores</h3><p>Produtos, plataformas e serviços inteligentes, escaláveis e de impacto social ou econômico.</p></div>
+          <a class="tile reveal" style="--c:var(--cg)" href="PDFs/ppc_bia_v16.pdf#page=34" target="_blank" rel="noopener"><span class="tile__tag">No PPC</span><h3>Perfil completo</h3><p>Objetivos do curso, perfil do egresso e as cinco competências da SBC.</p><span class="tile__go">Abrir no PDF, p. 34 →</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PARA QUEM ===================== -->
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="grid grid--3">
+          <a class="tile tile--accent reveal" href="trilha.html"><span class="tile__ico" aria-hidden="true">🧭</span><h3>Trilha do aluno</h3><p>O que lembrar em cada semestre, as regras de ouro e os lembretes na sua agenda Google, Apple ou Microsoft.</p><span class="tile__go">Abrir a trilha →</span></a>
+          <a class="tile tile--accent reveal" href="integralizacao.html"><span class="tile__ico" aria-hidden="true">📊</span><h3>Integralização</h3><p>Marque o que já concluiu e veja quanto falta para se formar, se já pode fazer o TCC e se está no caminho da láurea.</p><span class="tile__go">Acompanhar meu curso →</span></a>
+          <a class="tile tile--accent reveal" href="papeis.html"><span class="tile__ico" aria-hidden="true">🏛️</span><h3>Guia por papel</h3><p>O essencial para docentes, Coordenação, NDE, Comissão de Curso e coordenações de TCC, ACG, extensão e estágios.</p><span class="tile__go">Ver meu papel →</span></a>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="ccdlg" id="ccDialog" aria-labelledby="ccTitle">
+      <button type="button" class="ccdlg__close" id="ccClose" aria-label="Fechar">✕</button>
+      <div id="ccBody"></div>
+    </dialog>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div class="footer__brand">
+        <span class="brand__text">BIA</span>
+        <p>Bacharelado em Inteligência Artificial · Universidade Federal do Pampa · Campus Alegrete</p>
+      </div>
+      <nav class="footer__col" aria-label="Explore">
+        <h4>Explore</h4>
+        <a href="../matriz.html">Matriz</a>
+        <a href="../grade.html">Monte sua grade</a>
+        <a href="index.html">PPC</a>
+        <a href="../mercado.html">Mercado</a>
+        <a href="../inovacao.html">Inovação</a>
+        <a href="../por-que-bia.html">Por que o BIA</a>
+        <a href="../alegrete.html">Por que Alegrete</a>
+        <a href="../escolas/index.html">Escolas</a>
+        <a href="../feito-com-ia/index.html">Feito com IA</a>
+      </nav>
+      <nav class="footer__col" aria-label="Links">
+        <h4>Links</h4>
+        <a href="https://ai-horizon-labs.github.io" target="_blank" rel="noopener">AI Horizon Labs</a>
+        <a href="https://alegrete.org" target="_blank" rel="noopener">Alegrete.org</a>
+        <a href="https://www.unipampa.edu.br" target="_blank" rel="noopener">UNIPAMPA</a>
+      </nav>
+      <div class="footer__col">
+        <h4>Contato</h4>
+        <a href="mailto:bia@unipampa.edu.br">bia@unipampa.edu.br</a>
+        <a href="https://www.instagram.com/bia.unipampa/" target="_blank" rel="noopener">@bia.unipampa</a>
+        <span>Campus Alegrete-RS</span>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 AI Horizon Labs · UNIPAMPA. Todos os direitos reservados.</p>
+      <p class="footer__made">Coordenado pelo AI Horizon Labs</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/neural.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script src="ppc-dados.js"></script>
+  <script src="ppc.js"></script>
+</body>
+</html>

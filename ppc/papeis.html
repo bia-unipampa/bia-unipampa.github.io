@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia por papel · PPC · BIA · UNIPAMPA</title>
+  <meta name="description" content="O essencial do PPC v1.6 do BIA para docentes, Coordenação de Curso, NDE, Comissão de Curso e coordenações de TCC, ACG, extensão e estágios." />
+  <meta name="theme-color" content="#06070d" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Guia por papel · PPC · BIA · UNIPAMPA" />
+  <meta property="og:description" content="O essencial do PPC v1.6 do BIA para docentes, Coordenação de Curso, NDE, Comissão de Curso e coordenações de TCC, ACG, extensão e estágios." />
+  <meta property="og:image" content="../assets/img/og-image.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <link rel="stylesheet" href="../assets/css/pages.css" />
+
+  <!-- Umami analytics (sem cookies, compatível com a LGPD) -->
+  <script defer src="https://stats-bia.iotedu.org/script.js" data-website-id="42daa7a0-8da8-4c04-96aa-3e7dc8e12986"></script>
+</head>
+<body>
+  <canvas id="neural" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html" aria-label="BIA — início">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28"><circle cx="8" cy="9" r="3"/><circle cx="24" cy="7" r="2.4"/><circle cx="25" cy="22" r="3"/><circle cx="9" cy="24" r="2.6"/><circle cx="16" cy="16" r="2.2"/><path d="M8 9 16 16M24 7 16 16M25 22 16 16M9 24 16 16M8 9 24 7M25 22 9 24"/></svg>
+      </span>
+      <span class="brand__text">BIA</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Navegação principal">
+      <a href="../index.html">Início</a>
+      <a href="../matriz.html">Matriz</a>
+      <a href="../grade.html">Monte sua grade</a>
+      <a href="index.html" aria-current="page">PPC</a>
+      <a href="../mercado.html">Mercado</a>
+      <a href="../inovacao.html">Inovação</a>
+      <a href="../por-que-bia.html">Por que o BIA</a>
+      <a href="../alegrete.html">Por que Alegrete</a>
+      <a href="../escolas/index.html">Escolas</a>
+      <a href="../feito-com-ia/index.html">Feito com IA</a>
+    </nav>
+
+    <div class="nav__right">
+      <a class="btn btn--solid nav__cta" href="../index.html#ingresso">Quero estudar</a>
+      <button type="button" class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="phero">
+      <div class="wrap">
+        <p class="phero__crumb"><a href="../index.html">BIA</a> / <a href="index.html">PPC</a> / Guia por papel</p>
+        <h1 class="phero__title reveal">O que o PPC espera <em>de cada um</em>.</h1>
+        <p class="phero__lead reveal">Docentes, Coordenação de Curso, NDE, Comissão de Curso e coordenações de TCC, ACG, extensão e estágios: o essencial de cada papel em uma tela, com prazos que você pode levar para a sua agenda.</p>
+      </div>
+    </section>
+
+    <nav class="psub" aria-label="Seções do PPC">
+      <div class="wrap psub__in">
+        <a href="index.html">Visão geral e mapa</a>
+        <a href="trilha.html">Trilha do aluno</a>
+        <a href="integralizacao.html">Integralização</a>
+        <a href="papeis.html">Guia por papel</a>
+        <a class="psub__pdf" href="PDFs/ppc_bia_v16.pdf" target="_blank" rel="noopener">PDF v1.6 ↓</a>
+      </div>
+    </nav>
+
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="ptabs reveal" id="papeisTabs" role="tablist" aria-label="Papéis"></div>
+        <div class="role" id="papelPainel" role="tabpanel" aria-live="polite"></div>
+        <p class="note">Resumo para consulta rápida. Em caso de dúvida, vale o texto do <a href="PDFs/ppc_bia_v16.pdf" target="_blank" rel="noopener">PPC v1.6</a> e as normas da UNIPAMPA. As datas dos lembretes são estimativas.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div class="footer__brand">
+        <span class="brand__text">BIA</span>
+        <p>Bacharelado em Inteligência Artificial · Universidade Federal do Pampa · Campus Alegrete</p>
+      </div>
+      <nav class="footer__col" aria-label="Explore">
+        <h4>Explore</h4>
+        <a href="../matriz.html">Matriz</a>
+        <a href="../grade.html">Monte sua grade</a>
+        <a href="index.html">PPC</a>
+        <a href="../mercado.html">Mercado</a>
+        <a href="../inovacao.html">Inovação</a>
+        <a href="../por-que-bia.html">Por que o BIA</a>
+        <a href="../alegrete.html">Por que Alegrete</a>
+        <a href="../escolas/index.html">Escolas</a>
+        <a href="../feito-com-ia/index.html">Feito com IA</a>
+      </nav>
+      <nav class="footer__col" aria-label="Links">
+        <h4>Links</h4>
+        <a href="https://ai-horizon-labs.github.io" target="_blank" rel="noopener">AI Horizon Labs</a>
+        <a href="https://alegrete.org" target="_blank" rel="noopener">Alegrete.org</a>
+        <a href="https://www.unipampa.edu.br" target="_blank" rel="noopener">UNIPAMPA</a>
+      </nav>
+      <div class="footer__col">
+        <h4>Contato</h4>
+        <a href="mailto:bia@unipampa.edu.br">bia@unipampa.edu.br</a>
+        <a href="https://www.instagram.com/bia.unipampa/" target="_blank" rel="noopener">@bia.unipampa</a>
+        <span>Campus Alegrete-RS</span>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 AI Horizon Labs · UNIPAMPA. Todos os direitos reservados.</p>
+      <p class="footer__made">Coordenado pelo AI Horizon Labs</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/neural.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script src="ppc-dados.js"></script>
+  <script src="ppc.js"></script>
+</body>
+</html>

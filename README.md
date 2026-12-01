@@ -18,6 +18,15 @@ matriz curricular interativa baseada no PPC (v1.4, 2026).
 index.html                 Página inicial (trilíngue PT/ES/EN)
 matriz.html                Matriz passo a passo (explorador por semestre e por eixo)
 grade.html                 Monte sua grade (planejador salvo no navegador)
+ppc/index.html             PPC v1.6: mapa do currículo, ementas, horas e mapa do documento
+ppc/trilha.html            Trilha do aluno, regras de ouro e lembretes (.ics)
+ppc/integralizacao.html    Acompanhamento da integralização (salvo no navegador)
+ppc/papeis.html            Guia do PPC por papel (docentes, coordenações, NDE, Comissão)
+ppc/ppc-dados.js           Dados do PPC v1.6 (tabelas, trilha, papéis, mapa do documento)
+ppc/ppc-ementas.js         Ementário extraído do PDF (gerado)
+ppc/ppc.js                 Lógica das páginas do PPC
+ppc/PDFs/                  PDFs do PPC (v1.4 e v1.6)
+slides/                    Apresentações do curso (PDF, PPTX e HTML)
 mercado.html               Mercado de IA: dados e estatísticas
 inovacao.html              Inovação e criação de empresas com IA
 por-que-bia.html           Por que o BIA é único

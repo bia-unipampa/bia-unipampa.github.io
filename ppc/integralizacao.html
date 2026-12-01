@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Integralização · PPC · BIA · UNIPAMPA</title>
+  <meta name="description" content="Acompanhe a integralização do Bacharelado em Inteligência Artificial: obrigatórias, eletivas, ACGs, extensão, TCC e láurea, conforme o PPC v1.6." />
+  <meta name="theme-color" content="#06070d" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Integralização · PPC · BIA · UNIPAMPA" />
+  <meta property="og:description" content="Acompanhe a integralização do Bacharelado em Inteligência Artificial: obrigatórias, eletivas, ACGs, extensão, TCC e láurea, conforme o PPC v1.6." />
+  <meta property="og:image" content="../assets/img/og-image.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <link rel="stylesheet" href="../assets/css/pages.css" />
+
+  <!-- Umami analytics (sem cookies, compatível com a LGPD) -->
+  <script defer src="https://stats-bia.iotedu.org/script.js" data-website-id="42daa7a0-8da8-4c04-96aa-3e7dc8e12986"></script>
+</head>
+<body>
+  <canvas id="neural" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav" id="nav">
+    <a class="brand" href="../index.html" aria-label="BIA — início">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28"><circle cx="8" cy="9" r="3"/><circle cx="24" cy="7" r="2.4"/><circle cx="25" cy="22" r="3"/><circle cx="9" cy="24" r="2.6"/><circle cx="16" cy="16" r="2.2"/><path d="M8 9 16 16M24 7 16 16M25 22 16 16M9 24 16 16M8 9 24 7M25 22 9 24"/></svg>
+      </span>
+      <span class="brand__text">BIA</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Navegação principal">
+      <a href="../index.html">Início</a>
+      <a href="../matriz.html">Matriz</a>
+      <a href="../grade.html">Monte sua grade</a>
+      <a href="index.html" aria-current="page">PPC</a>
+      <a href="../mercado.html">Mercado</a>
+      <a href="../inovacao.html">Inovação</a>
+      <a href="../por-que-bia.html">Por que o BIA</a>
+      <a href="../alegrete.html">Por que Alegrete</a>
+      <a href="../escolas/index.html">Escolas</a>
+      <a href="../feito-com-ia/index.html">Feito com IA</a>
+    </nav>
+
+    <div class="nav__right">
+      <a class="btn btn--solid nav__cta" href="../index.html#ingresso">Quero estudar</a>
+      <button type="button" class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="phero">
+      <div class="wrap">
+        <p class="phero__crumb"><a href="../index.html">BIA</a> / <a href="index.html">PPC</a> / Integralização</p>
+        <h1 class="phero__title reveal">Quanto falta para <em>me formar</em>?</h1>
+        <p class="phero__lead reveal">Marque o que você já concluiu, registre eletivas, atividades complementares e extensão, e acompanhe cada requisito do PPC v1.6. Tudo fica salvo só neste navegador; exporte um arquivo para guardar ou levar para outro aparelho.</p>
+      </div>
+    </section>
+
+    <nav class="psub" aria-label="Seções do PPC">
+      <div class="wrap psub__in">
+        <a href="index.html">Visão geral e mapa</a>
+        <a href="trilha.html">Trilha do aluno</a>
+        <a href="integralizacao.html">Integralização</a>
+        <a href="papeis.html">Guia por papel</a>
+        <a class="psub__pdf" href="PDFs/ppc_bia_v16.pdf" target="_blank" rel="noopener">PDF v1.6 ↓</a>
+      </div>
+    </nav>
+
+    <section class="section section--tight" style="padding-top:0" id="integra">
+      <div class="wrap planner">
+        <div>
+          <div class="pcard itcfg">
+            <div class="field"><label for="itIngresso">Semestre de ingresso</label><select id="itIngresso"></select></div>
+            <div class="field"><label for="itEnade">Enade</label>
+              <select id="itEnade"><option value="pendente">Pendente</option><option value="regular">Regular</option><option value="dispensado">Dispensado</option></select>
+            </div>
+            <label class="itcheck"><input type="checkbox" id="itReprov" /> Já tive alguma reprovação</label>
+          </div>
+
+          <h2 class="ithead">Obrigatórias <small>2.550 h</small></h2>
+          <div class="planner__sems" id="itObrig"></div>
+
+          <h2 class="ithead">Eletivas <small>240 h</small></h2>
+          <div class="pcard">
+            <form class="padd itform" id="itCccgForm">
+              <label class="visually-hidden" for="itCccgSel">Eletiva concluída</label>
+              <select id="itCccgSel"></select>
+              <button class="btn btn--ghost" type="submit">Adicionar</button>
+              <div class="itoutro" id="itOutro" hidden>
+                <div class="field"><label for="itOutroNome">Componente de outro curso</label><input id="itOutroNome" type="text" maxlength="90" placeholder="Nome do componente" /></div>
+                <div class="field"><label for="itOutroH">Horas</label><input id="itOutroH" type="number" min="1" max="240" placeholder="60" /></div>
+              </div>
+            </form>
+            <ul class="acglist" id="itCccgList"></ul>
+          </div>
+
+          <h2 class="ithead">Atividades complementares <small>360 h</small></h2>
+          <div class="acg" style="margin-top:0">
+            <div class="pcard">
+              <p class="note" style="margin:0 0 16px">Mínimo de 36 h em ensino, em pesquisa e em cultura, sociedade e gestão. Extensão (grupo III) é opcional e não pode repetir horas da ACEE.</p>
+              <form class="acgform" id="itAcgForm">
+                <div class="field"><label for="itAcgDesc">Atividade</label><input id="itAcgDesc" type="text" required maxlength="90" placeholder="Ex.: curso de inglês, 40 h comprovadas" /></div>
+                <div class="field"><label for="itAcgG">Grupo</label>
+                  <select id="itAcgG"><option value="1">I · Ensino</option><option value="2">II · Pesquisa</option><option value="3">III · Extensão</option><option value="4">IV · Cultura, sociedade e gestão</option></select>
+                </div>
+                <div class="field"><label for="itAcgH">Horas validadas</label><input id="itAcgH" type="number" min="1" max="500" required placeholder="20" /></div>
+                <button class="btn btn--ghost" type="submit">Adicionar atividade</button>
+              </form>
+            </div>
+            <div class="pcard">
+              <h3>Atividades registradas</h3>
+              <ul class="acglist" id="itAcgList"></ul>
+              <div class="field" style="margin-top:18px">
+                <label for="itAcee">Extensão específica (ACEE, Unipampa Cidadã) · meta 60 h</label>
+                <input id="itAcee" type="number" min="0" max="60" value="0" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="pside" aria-label="Resumo da integralização">
+          <div class="pcard">
+            <h3>Integralização</h3>
+            <div class="itring" id="itPct" style="--p:0"><span id="itPctTxt">0%</span></div>
+            <div class="ptotal" id="itTotal">0 <small>/ 3.210 h</small></div>
+            <div id="itMeters"></div>
+          </div>
+          <div class="pcard">
+            <h3>Situação</h3>
+            <ul class="itchecks" id="itChecks"></ul>
+          </div>
+          <div class="pcard">
+            <h3>Láurea Acadêmica</h3>
+            <ul class="itchecks" id="itLaurea"></ul>
+          </div>
+          <div class="pcard no-print">
+            <h3>Ações</h3>
+            <div class="pactions">
+              <button class="btn btn--solid" id="itPrint" type="button">Imprimir / PDF</button>
+              <button class="btn btn--ghost" id="itExport" type="button">Exportar</button>
+              <label class="btn btn--ghost itimport">Importar<input type="file" id="itImport" accept="application/json,.json" /></label>
+              <button class="btn btn--ghost" id="itReset" type="button">Recomeçar</button>
+            </div>
+            <p class="note" style="margin-top:14px">Ferramenta de acompanhamento pessoal. O registro oficial é o histórico escolar no sistema acadêmico da UNIPAMPA.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div class="footer__brand">
+        <span class="brand__text">BIA</span>
+        <p>Bacharelado em Inteligência Artificial · Universidade Federal do Pampa · Campus Alegrete</p>
+      </div>
+      <nav class="footer__col" aria-label="Explore">
+        <h4>Explore</h4>
+        <a href="../matriz.html">Matriz</a>
+        <a href="../grade.html">Monte sua grade</a>
+        <a href="index.html">PPC</a>
+        <a href="../mercado.html">Mercado</a>
+        <a href="../inovacao.html">Inovação</a>
+        <a href="../por-que-bia.html">Por que o BIA</a>
+        <a href="../alegrete.html">Por que Alegrete</a>
+        <a href="../escolas/index.html">Escolas</a>
+        <a href="../feito-com-ia/index.html">Feito com IA</a>
+      </nav>
+      <nav class="footer__col" aria-label="Links">
+        <h4>Links</h4>
+        <a href="https://ai-horizon-labs.github.io" target="_blank" rel="noopener">AI Horizon Labs</a>
+        <a href="https://alegrete.org" target="_blank" rel="noopener">Alegrete.org</a>
+        <a href="https://www.unipampa.edu.br" target="_blank" rel="noopener">UNIPAMPA</a>
+      </nav>
+      <div class="footer__col">
+        <h4>Contato</h4>
+        <a href="mailto:bia@unipampa.edu.br">bia@unipampa.edu.br</a>
+        <a href="https://www.instagram.com/bia.unipampa/" target="_blank" rel="noopener">@bia.unipampa</a>
+        <span>Campus Alegrete-RS</span>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 AI Horizon Labs · UNIPAMPA. Todos os direitos reservados.</p>
+      <p class="footer__made">Coordenado pelo AI Horizon Labs</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/neural.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script src="ppc-dados.js"></script>
+  <script src="ppc.js"></script>
+</body>
+</html>

@@ -243,7 +243,7 @@ const PARTNERS = {
     },
     {
       name: "PampaTec",
-      url: "https://bia-unipampa.github.io",
+      url: "https://sites.unipampa.edu.br/pampatec/",
       full: {
         pt: "Parque Científico e Tecnológico do Pampa",
         es: "Parque Científico y Tecnológico del Pampa",

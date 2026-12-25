@@ -4,7 +4,7 @@ Site oficial do **Bacharelado em Inteligência Artificial (BIA)** da Universidad
 Federal do Pampa (UNIPAMPA), Campus Alegrete-RS — *o curso de IA mais disruptivo
 do Brasil*.
 
-🔗 **https://bia-unipampa.github.io**
+🔗 **https://bia.mutuca.org**
 
 ## Sobre
 
@@ -57,7 +57,7 @@ python3 -m http.server 8080
 
 ## Estatísticas de acesso
 
-As visitas são contadas pelo [Umami](https://umami.is), sem cookies, no servidor `stats-bia.iotedu.org`. Toda página traz o mesmo contador, copiado do `index.html`, que só conta visitas a `bia.mutuca.org` e ao endereço antigo, `bia-unipampa.github.io` (cópias locais ficam de fora). O painel fica em [stats.html](https://bia-unipampa.github.io/stats.html).
+As visitas são contadas pelo [Umami](https://umami.is), sem cookies, no servidor `stats-bia.iotedu.org`. Toda página traz o mesmo contador, copiado do `index.html`, que só conta visitas a `bia.mutuca.org` e ao endereço antigo, `bia-unipampa.github.io` (cópias locais ficam de fora). O painel fica em [stats.html](https://bia.mutuca.org/stats.html).
 
 As páginas também trazem o [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/), igualmente sem cookies, logo abaixo do contador do Umami. Os dados ficam no painel da Cloudflare, em Observability > Analytics > Web analytics.
 

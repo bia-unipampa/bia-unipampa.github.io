@@ -1,6 +1,6 @@
 ---
 name: bia-conteudo
-description: Use ao adicionar ou alterar conteúdo no site do BIA (bia-unipampa.github.io): nova página, nova seção, novo vídeo, música, jogo, clipe ou cartão, ou mudança no menu. Garante o estilo visual do site, atualiza as páginas relacionadas, o menu, o rodapé, os cartões da página inicial e as traduções, e verifica links.
+description: Use ao adicionar ou alterar conteúdo no site do BIA (bia.mutuca.org, repositório bia-unipampa.github.io): nova página, nova seção, novo vídeo, música, jogo, clipe ou cartão, ou mudança no menu. Garante o estilo visual do site, atualiza as páginas relacionadas, o menu, o rodapé, os cartões da página inicial e as traduções, e verifica links.
 ---
 
 # Adicionar conteúdo ao site do BIA

@@ -57,7 +57,9 @@ python3 -m http.server 8080
 
 ## Estatísticas de acesso
 
-As visitas são contadas pelo [Umami](https://umami.is), sem cookies, no servidor `stats-bia.iotedu.org`. Toda página traz o mesmo contador, copiado do `index.html`, que só conta visitas a `bia-unipampa.github.io` (cópias locais ficam de fora). O painel fica em [stats.html](https://bia-unipampa.github.io/stats.html).
+As visitas são contadas pelo [Umami](https://umami.is), sem cookies, no servidor `stats-bia.iotedu.org`. Toda página traz o mesmo contador, copiado do `index.html`, que só conta visitas a `bia.mutuca.org` e ao endereço antigo, `bia-unipampa.github.io` (cópias locais ficam de fora). O painel fica em [stats.html](https://bia-unipampa.github.io/stats.html).
+
+As páginas também trazem o [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/), igualmente sem cookies, logo abaixo do contador do Umami. Os dados ficam no painel da Cloudflare, em Observability > Analytics > Web analytics.
 
 Para conferir se todas as páginas têm o contador:
 
@@ -65,7 +67,7 @@ Para conferir se todas as páginas têm o contador:
 python3 -I .claude/skills/bia-conteudo/scripts/verifica-site.py .
 ```
 
-Para o painel abrir dentro de `stats.html`, o Umami precisa permitir: `ALLOWED_FRAME_URLS=https://bia-unipampa.github.io` nas variáveis de ambiente do servidor.
+Para o painel abrir dentro de `stats.html`, o Umami precisa permitir o domínio do site: `ALLOWED_FRAME_URLS=https://bia.mutuca.org` nas variáveis de ambiente do servidor.
 
 ## Créditos
 

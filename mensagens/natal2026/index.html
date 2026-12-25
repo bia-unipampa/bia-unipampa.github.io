@@ -33,7 +33,7 @@
   </script>
   <script defer src="letra.js"></script>
   <script defer src="pagina.js"></script>
-  <script defer src="https://stats-bia.iotedu.org/script.js" data-website-id="42daa7a0-8da8-4c04-96aa-3e7dc8e12986"></script>
+  <script async src="https://stats-bia.iotedu.org/script.js" data-website-id="42daa7a0-8da8-4c04-96aa-3e7dc8e12986" data-domains="bia-unipampa.github.io" data-exclude-hash="true"></script>
 </head>
 <body>
   <a class="pular" href="#clipe">Pular a apresentação e ir para o clipe</a>
@@ -98,11 +98,14 @@
       <div class="largura">
         <h2 class="titulo" id="clipe-titulo">O Natal do Pampa tem banda</h2>
         <p class="clipe__texto">A CapivAI abre a gaita, o Tatu assume o bumbo, a Ema puxa a guitarra, o Veado-campeiro segura o baixo e o Gambá, no teclado, não deixa ninguém só.</p>
-        <video class="clipe__video" id="video" controls playsinline preload="none" width="1280" height="720" poster="midia/20261225_1446_natal_bia_capa.webp" aria-label="Clipe Feliz Natal, Meu Pampa">
-          <source src="midia/20261225_1446_natal_bia_clipe_720p.mp4" type="video/mp4">
-          <track kind="captions" srclang="pt-BR" label="Português" src="midia/20261225_1446_natal_bia_letra.vtt">
-        </video>
-        <p class="clipe__redes">O clipe também está no <a href="https://www.instagram.com/bia.unipampa/reel/DhYXBGoyCAs/" target="_blank" rel="noopener">Instagram</a>, no <a href="https://www.tiktok.com/@bia.unipampa/video/7723303305484569874" target="_blank" rel="noopener">TikTok</a> e no <a href="https://youtu.be/8laBgiA6jIM" target="_blank" rel="noopener">YouTube</a>.</p>
+        <div class="clipe__video" id="tela-clipe">
+          <a class="clipe__capa" id="capa-clipe" href="https://www.youtube.com/watch?v=8laBgiA6jIM" target="_blank" rel="noopener">
+            <img src="midia/20261225_1446_natal_bia_capa.webp" width="1280" height="720" loading="lazy" alt="Assistir ao clipe Feliz Natal, Meu Pampa">
+            <svg class="clipe__tocar" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 6v12l9.6-6z" /></svg>
+          </a>
+        </div>
+        <p class="clipe__aviso" id="aviso-clipe" role="status"></p>
+        <p class="clipe__redes">O clipe está no <a href="https://www.youtube.com/watch?v=8laBgiA6jIM" target="_blank" rel="noopener">YouTube</a>, no <a href="https://www.instagram.com/bia.unipampa/reel/DhYXBGoyCAs/" target="_blank" rel="noopener">Instagram</a> e no <a href="https://www.tiktok.com/@bia.unipampa/video/7723303305484569874" target="_blank" rel="noopener">TikTok</a>.</p>
 
         <h3 class="letra__titulo">Cante junto</h3>
         <p class="letra__dica">Toque em um verso para ouvir o clipe a partir dele.</p>

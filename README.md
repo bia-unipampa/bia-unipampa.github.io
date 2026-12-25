@@ -31,6 +31,7 @@ mercado.html               Mercado de IA: dados e estatísticas
 inovacao.html              Inovação e criação de empresas com IA
 por-que-bia.html           Por que o BIA é único
 alegrete.html              Por que estudar em Alegrete / UNIPAMPA
+stats.html                 Painel de estatísticas de acesso (não listado)
 assets/css/styles.css       Estilos base
 assets/css/pages.css        Componentes das páginas internas
 assets/js/curriculum.js     Dados da matriz (8 semestres + eletivas com CH e semestre mínimo)
@@ -53,6 +54,18 @@ Como é estático, basta servir a pasta:
 python3 -m http.server 8080
 # abra http://localhost:8080
 ```
+
+## Estatísticas de acesso
+
+As visitas são contadas pelo [Umami](https://umami.is), sem cookies, no servidor `stats-bia.iotedu.org`. Toda página traz o mesmo contador, copiado do `index.html`, que só conta visitas a `bia-unipampa.github.io` (cópias locais ficam de fora). O painel fica em [stats.html](https://bia-unipampa.github.io/stats.html).
+
+Para conferir se todas as páginas têm o contador:
+
+```bash
+python3 -I .claude/skills/bia-conteudo/scripts/verifica-site.py .
+```
+
+Para o painel abrir dentro de `stats.html`, o Umami precisa permitir: `ALLOWED_FRAME_URLS=https://bia-unipampa.github.io` nas variáveis de ambiente do servidor.
 
 ## Créditos
 

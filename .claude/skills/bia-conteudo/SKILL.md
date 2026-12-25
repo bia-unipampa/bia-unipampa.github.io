@@ -29,7 +29,7 @@ Copie de uma página interna existente (ex.: `mercado.html`) o `<head>`, o `<hea
 - `<meta charset="UTF-8" />` como primeira linha do `<head>`; `lang="pt"`; `title` no formato `Assunto · BIA · UNIPAMPA`; `description`, Open Graph e `theme-color #06070d`.
 - Fontes Google: Bricolage Grotesque (títulos), Manrope (texto), JetBrains Mono (técnico). Não introduza outras.
 - `assets/css/styles.css` e `assets/css/pages.css`; no fim do `body`, `assets/js/neural.js` e `assets/js/site.js`. O fundo `<canvas id="neural">` e `<div class="grain">` vêm logo após `<body>`.
-- Script do Umami (analytics) idêntico ao das outras páginas.
+- Contador de visitas (Umami) copiado do `index.html`, antes de `</head>`. Vale para **toda** página do site, inclusive as de `escolas/`, `eia/`, `jogo/`, `slides/` e `mensagens/`: página sem ele não aparece nas estatísticas.
 - Em subpastas, todos os caminhos ganham `../` (CSS, JS, imagens, menu, rodapé).
 - Cabeçalho da página com `section.phero` (`phero__crumb`, `phero__title` com `<em>` no destaque, `phero__lead`). Conteúdo em `section.section` > `div.wrap`.
 - Reutilize os componentes de `pages.css` (`grid grid--N`, `tile`, `bignum`, `callout`, `note`, `chips`, `faq`, `steps`, `timeline`, `dtable`, `bars`) e as classes `reveal`, `kicker`, `section__title`, `section__lead` de `styles.css`. Antes de criar CSS novo, procure um componente equivalente; se precisar criar, coloque em `pages.css`, usando as variáveis de cor existentes, nunca cores fixas soltas.
@@ -66,7 +66,7 @@ Ao **mover ou renomear** páginas: atualize todos os links internos (`grep -rn '
 
 ## 5. Verificação final
 
-1. Rode `python3 -I .claude/skills/bia-conteudo/scripts/verifica-site.py .` e resolva todo problema introduzido pela mudança. O script confere menu igual em todas as páginas, rodapé "Explore" coerente com o menu, cartões do `index.html` e links locais quebrados.
+1. Rode `python3 -I .claude/skills/bia-conteudo/scripts/verifica-site.py .` e resolva todo problema introduzido pela mudança. O script confere menu igual em todas as páginas, contador de visitas em todas, rodapé "Explore" coerente com o menu, cartões do `index.html` e links locais quebrados.
 2. Rode a skill `web-qualidade` nos arquivos alterados: `bash ~/.claude/skills/web-qualidade/scripts/verifica-web.sh --lighthouse <pagina.html> <arquivos>`. Corrija o que a mudança introduziu e relate os problemas preexistentes.
 3. Sirva o site (`python3 -m http.server 8080`) e, se houver navegador headless disponível, confira a página nova em 1440px, 1341px e 390px de largura (sem rolagem horizontal, menu numa linha acima de 1340px) e sem erros no console. Se não for possível testar no navegador, diga isso explicitamente.
 4. Na página inicial, troque o idioma para ES e EN e confira se as novas chaves aparecem (chave sem tradução aparece vazia).

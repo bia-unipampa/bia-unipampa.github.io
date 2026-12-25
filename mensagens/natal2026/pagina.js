@@ -9,7 +9,6 @@
   const palco = $("show");
   const canvas = $("mundo");
   const musica = $("musica");
-  const video = $("video");
   const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
   const RECADO = CAPITULOS[CAPITULOS.length - 1].t;
 
@@ -46,7 +45,7 @@
     palco.classList.toggle("palco--tocando", sim);
     $("tocar").setAttribute("aria-label", sim ? "Pausar" : "Continuar");
     if (sim) {
-      video.pause();
+      clipe.player?.pauseVideo();
       tocarMusica();
     } else {
       musica.pause();
@@ -307,7 +306,7 @@
       const acao = TECLAS[e.key];
       if (!acao || e.ctrlKey || e.metaKey || e.altKey || relogio.t < 0 || !cena.visivel) return;
       /* No espaço, um botão ou link em foco fica com a própria ação. */
-      if (e.target.closest(e.key === " " ? "button, a, video" : ".clipe, .postal")) return;
+      if (e.target.closest(e.key === " " ? "button, a" : ".clipe, .postal")) return;
       e.preventDefault();
       acao();
     });
@@ -318,38 +317,138 @@
       if (!cena.visivel && relogio.andando) {
         retomar = relogio.t < DURACAO;
         andar(false);
-      } else if (cena.visivel && retomar && video.paused) {
+      } else if (cena.visivel && retomar && !clipe.tocando) {
         retomar = false;
         andar(true);
       }
     }, { threshold: 0.12 }).observe(palco);
   }
 
-  /* ================= clipe ================= */
+  /* ================= clipe =================
+     O clipe fica no YouTube. Nada é pedido ao YouTube antes do primeiro toque; se o
+     player não abrir aqui (rede que bloqueia, arquivo local), o toque leva ao site dele. */
+  const capa = $("capa-clipe");
+  const clipe = {
+    player: null,
+    abrindo: null,
+    inicio: 0,
+    tocando: false,
+    compasso: 0,
+    semLegenda: false,
+    semPlayer: window.location.protocol === "file:",
+  };
+
+  function chamarYoutube() {
+    return new Promise((ok, erro) => {
+      const script = document.createElement("script");
+      window.onYouTubeIframeAPIReady = () => ok(window.YT);
+      script.src = "https://www.youtube.com/iframe_api";
+      script.addEventListener("error", erro);
+      document.head.append(script);
+    });
+  }
+
+  async function criarPlayer() {
+    const YT = await chamarYoutube();
+    const lugar = document.createElement("div");
+    $("tela-clipe").append(lugar);
+    return new Promise((ok) => {
+      const player = new YT.Player(lugar, {
+        host: "https://www.youtube-nocookie.com",
+        videoId: new URL(capa.href).searchParams.get("v"),
+        playerVars: { autoplay: 1, start: Math.floor(clipe.inicio), playsinline: 1, rel: 0, hl: "pt-BR" },
+        events: {
+          onReady: () => ok(player),
+          onStateChange: aoMudarClipe,
+          /* A letra já vem gravada no clipe, e a legenda automática do YouTube ficaria por
+             cima dela. Só na abertura: quem quiser liga de novo no botão CC. */
+          onApiChange: () => {
+            if (clipe.semLegenda) return;
+            clipe.semLegenda = true;
+            player.setOption("captions", "track", {});
+          },
+          onError: () => {
+            ok(null);
+            desistirDoPlayer();
+          },
+        },
+      });
+    });
+  }
+
+  function desistirDoPlayer() {
+    clipe.semPlayer = true;
+    clipe.player = null;
+    clipe.tocando = false;
+    clearInterval(clipe.compasso);
+    capa.hidden = false;
+    capa.removeAttribute("aria-busy");
+    $("tela-clipe").replaceChildren(capa);
+    $("aviso-clipe").textContent = "O clipe não abriu aqui. Toque de novo para assistir no YouTube.";
+  }
 
   async function assistir(inicio) {
-    video.currentTime = inicio;
-    video.play().catch(() => {});
+    if (clipe.semPlayer) {
+      window.open(`${capa.href}&t=${Math.floor(inicio)}s`, "_blank", "noopener");
+      return;
+    }
+    clipe.inicio = inicio;
+    if (relogio.andando) andar(false);
+    capa.setAttribute("aria-busy", "true");
+    clipe.abrindo = clipe.abrindo || Promise.race([
+      criarPlayer().catch(() => null),
+      new Promise((ok) => setTimeout(ok, 20000, null)),
+    ]);
     /* Em tela cheia só a apresentação aparece: é preciso sair para ver o clipe. */
     if (document.fullscreenElement) await document.exitFullscreen();
-    video.scrollIntoView({ block: "center" });
+    $("tela-clipe").scrollIntoView({ block: "center" });
+    clipe.player = await clipe.abrindo;
+    if (!clipe.player) {
+      desistirDoPlayer();
+      return;
+    }
+    capa.hidden = true;
+    clipe.player.seekTo(clipe.inicio, true);
+    clipe.player.playVideo();
+  }
+
+  /* A capa some quando o player abre: o foco do teclado passa para ele. */
+  async function assistirDoComeco() {
+    await assistir(0);
+    clipe.player?.getIframe().focus({ preventScroll: true });
+  }
+
+  const linhas = [...document.querySelectorAll("#letra button")];
+
+  function marcarVerso() {
+    const v = versoEm(clipe.player?.getCurrentTime() ?? 0);
+    linhas.forEach((l, i) => l.setAttribute("aria-current", String(Boolean(v) && versos[i] === v)));
+  }
+
+  function aoMudarClipe({ data }) {
+    const { PLAYING, BUFFERING } = window.YT.PlayerState;
+    clipe.tocando = data === PLAYING || data === BUFFERING;
+    clearInterval(clipe.compasso);
+    if (clipe.tocando) {
+      if (relogio.andando) andar(false);
+      clipe.compasso = setInterval(marcarVerso, 200);
+    }
+    marcarVerso();
   }
 
   function ligarClipe() {
-    const linhas = [...document.querySelectorAll("#letra button")];
     $("letra").addEventListener("click", (e) => {
       const linha = e.target.closest("button");
       if (linha) assistir(Number(linha.dataset.tempo));
     });
     $("ver-clipe").addEventListener("click", (e) => {
       e.preventDefault();
-      assistir(0);
-      video.focus({ preventScroll: true });
+      assistirDoComeco();
     });
-    video.addEventListener("play", () => relogio.andando && andar(false));
-    video.addEventListener("timeupdate", () => {
-      const v = versoEm(video.currentTime);
-      linhas.forEach((l, i) => l.setAttribute("aria-current", String(Boolean(v) && versos[i] === v)));
+    capa.addEventListener("click", (e) => {
+      if (clipe.semPlayer || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      assistirDoComeco();
     });
   }
 

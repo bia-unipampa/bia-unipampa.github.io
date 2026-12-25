@@ -229,7 +229,13 @@ const I18N = {
     "stats.back": "Voltar ao site",
     "stats.note": "O painel abaixo é atualizado automaticamente. Para ver o mapa de localização e as métricas detalhadas, role dentro do quadro.",
     "stats.setup.title": "Painel ainda não configurado",
-    "stats.setup.body": "No Umami, abra as configurações do site e ative a URL de compartilhamento (share URL). Copie o link público e cole na constante <code>UMAMI_SHARE_URL</code> em <code>stats.html</code>."
+    "stats.setup.body": "No Umami, abra as configurações do site e ative a URL de compartilhamento (share URL). Copie o link público e cole na constante <code>UMAMI_SHARE_URL</code> em <code>stats.html</code>.",
+    "stats.open": "Abrir o painel em outra aba",
+    "stats.checking.title": "Abrindo o painel",
+    "stats.checking.body": "Consultando o servidor de estatísticas.",
+    "stats.down.title": "O painel está fora do ar",
+    "stats.down.body": "O servidor de estatísticas não respondeu. Enquanto ele estiver fora do ar, as visitas não são contadas. O restante do site funciona normalmente.",
+    "stats.retry": "Tentar de novo"
   },
 
   es: {
@@ -457,7 +463,13 @@ const I18N = {
     "stats.back": "Volver al sitio",
     "stats.note": "El panel de abajo se actualiza automáticamente. Para ver el mapa de ubicación y las métricas detalladas, desplázate dentro del cuadro.",
     "stats.setup.title": "Panel aún no configurado",
-    "stats.setup.body": "En Umami, abre la configuración del sitio y activa la URL de uso compartido (share URL). Copia el enlace público y pégalo en la constante <code>UMAMI_SHARE_URL</code> en <code>stats.html</code>."
+    "stats.setup.body": "En Umami, abre la configuración del sitio y activa la URL de uso compartido (share URL). Copia el enlace público y pégalo en la constante <code>UMAMI_SHARE_URL</code> en <code>stats.html</code>.",
+    "stats.open": "Abrir el panel en otra pestaña",
+    "stats.checking.title": "Abriendo el panel",
+    "stats.checking.body": "Consultando el servidor de estadísticas.",
+    "stats.down.title": "El panel está fuera de servicio",
+    "stats.down.body": "El servidor de estadísticas no respondió. Mientras esté fuera de servicio, las visitas no se cuentan. El resto del sitio funciona con normalidad.",
+    "stats.retry": "Intentar de nuevo"
   },
 
   en: {
@@ -685,7 +697,13 @@ const I18N = {
     "stats.back": "Back to the site",
     "stats.note": "The dashboard below updates automatically. To see the location map and detailed metrics, scroll inside the frame.",
     "stats.setup.title": "Dashboard not configured yet",
-    "stats.setup.body": "In Umami, open the website settings and enable the share URL. Copy the public link and paste it into the <code>UMAMI_SHARE_URL</code> constant in <code>stats.html</code>."
+    "stats.setup.body": "In Umami, open the website settings and enable the share URL. Copy the public link and paste it into the <code>UMAMI_SHARE_URL</code> constant in <code>stats.html</code>.",
+    "stats.open": "Open the dashboard in a new tab",
+    "stats.checking.title": "Opening the dashboard",
+    "stats.checking.body": "Contacting the statistics server.",
+    "stats.down.title": "The dashboard is offline",
+    "stats.down.body": "The statistics server did not respond. While it is offline, visits are not counted. The rest of the site works normally.",
+    "stats.retry": "Try again"
   }
 };
 

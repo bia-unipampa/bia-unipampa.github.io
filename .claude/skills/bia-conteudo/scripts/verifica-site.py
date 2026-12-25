@@ -5,6 +5,7 @@
 2. Coluna "Explore" do rodapé com os mesmos destinos do menu (menos Início).
 3. Cartões "explore" do index.html cobrindo as páginas do menu.
 4. Links locais (href/src) apontando para arquivos que existem.
+5. Contador de visitas (Umami) uma vez em cada página, igual ao do index.html.
 
 Uso: python3 -I verifica-site.py [raiz-do-site]
 Sai com código 1 se encontrar problemas.
@@ -46,7 +47,7 @@ def contexto_da_tag(tag: str, attrs: dict[str, str | None]) -> str | None:
 
 
 class Coletor(HTMLParser):  # pylint: disable=abstract-method
-    """Coleta links e os itens de menu, rodapé e cartões de uma página."""
+    """Coleta links, menu, rodapé, cartões e contador de uma página."""
 
     def __init__(self) -> None:
         """Inicializa as listas coletadas e a pilha de contexto."""
@@ -55,6 +56,7 @@ class Coletor(HTMLParser):  # pylint: disable=abstract-method
         self.nav: list[str] = []
         self.explore_footer: list[str] = []
         self.explore_cards: list[str] = []
+        self.contadores: list[dict[str, str | None]] = []
         self._pilha: list[str | None] = []
 
     def _contexto_atual(self) -> str | None:
@@ -66,6 +68,8 @@ class Coletor(HTMLParser):  # pylint: disable=abstract-method
         if tag in ("nav", "div"):
             self._pilha.append(contexto_da_tag(tag, a))
         self.links.extend(v for k in ("href", "src") if (v := a.get(k)))
+        if tag == "script" and "data-website-id" in a:
+            self.contadores.append(a)
         href = a.get("href")
         if tag == "a" and href:
             self._registra_link(href, (a.get("class") or "").split())
@@ -154,6 +158,30 @@ def problemas_de_menu(dados: dict[str, Coletor], ref: list[str]) -> list[str]:
     return [x for x in problemas if x]
 
 
+def problemas_de_contagem(dados: dict[str, Coletor]) -> list[str]:
+    """Aponta as páginas sem o contador de visitas do index.html.
+
+    Args:
+        dados: Conteúdo coletado de cada página.
+
+    Returns:
+        Um problema por página sem contador, com mais de um ou com um
+        contador diferente do que está no index.html.
+    """
+    esperado = dados[INDEX].contadores
+    if len(esperado) != 1:
+        return [f"Contador de visitas: {len(esperado)} em {INDEX}"]
+    problemas = []
+    for p, c in dados.items():
+        if not c.contadores:
+            problemas.append(f"Sem contador de visitas: {p}")
+        elif len(c.contadores) > 1:
+            problemas.append(f"Contador de visitas repetido: {p}")
+        elif c.contadores != esperado:
+            problemas.append(f"Contador diferente do {INDEX}: {p}")
+    return problemas
+
+
 def main() -> int:
     """Executa todas as verificações e imprime o relatório.
 
@@ -172,6 +200,7 @@ def main() -> int:
     ref = menu_da_pagina(INDEX, dados[INDEX])
     print("Menu de referência (index.html):", " | ".join(ref))
     problemas += problemas_de_menu(dados, ref)
+    problemas += problemas_de_contagem(dados)
     cards = [normaliza(h, INDEX) for h in dados[INDEX].explore_cards]
     problemas += [
         f"index.html: sem cartão na seção 'explore' para {x}"

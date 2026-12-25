@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="assets/css/styles.css" />
 
   <!-- Umami analytics (sem cookies, compatível com a LGPD) -->
-  <script defer src="https://stats-bia.iotedu.org/script.js" data-website-id="42daa7a0-8da8-4c04-96aa-3e7dc8e12986"></script>
+  <script async src="https://stats-bia.iotedu.org/script.js" data-website-id="42daa7a0-8da8-4c04-96aa-3e7dc8e12986" data-domains="bia-unipampa.github.io" data-exclude-hash="true"></script>
 
   <style>
     /* ---- estilos específicos da página de stats ---- */
@@ -35,7 +35,8 @@
       font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; margin: 0 0 16px;
     }
     .stats-head p { max-width: 680px; margin: 0 auto; opacity: .8; line-height: 1.55; }
-    .stats-note { font-size: .92rem; opacity: .65; margin-top: 14px; }
+    .stats-note { font-size: .92rem; margin-top: 14px; }
+    .stats-note a { display: inline-block; padding: 8px 0; color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
 
     .stats-frame-wrap {
       position: relative; border-radius: 20px; overflow: hidden;
@@ -51,6 +52,7 @@
       font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.4rem; margin: 0 0 14px;
     }
     .stats-setup p { opacity: .8; line-height: 1.6; }
+    .stats-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
     .stats-setup code {
       font-family: 'JetBrains Mono', monospace; font-size: .85em;
       background: rgba(120,220,255,.1); padding: 2px 6px; border-radius: 6px;
@@ -101,10 +103,13 @@
       <span class="stats-badge" data-i18n="stats.badge"></span>
       <h1 data-i18n="stats.title"></h1>
       <p data-i18n="stats.subtitle"></p>
-      <p class="stats-note" data-i18n="stats.note" id="statsNote"></p>
+      <div class="stats-note" id="statsNote">
+        <p data-i18n="stats.note"></p>
+        <a id="statsOpen" href="#statsFrame" target="_blank" rel="noopener" data-i18n="stats.open">Abrir o painel em outra aba</a>
+      </div>
     </div>
 
-    <div class="stats-frame-wrap" id="statsFrame"></div>
+    <div class="stats-frame-wrap" id="statsFrame" aria-live="polite"></div>
   </main>
 
   <script src="assets/js/i18n.js"></script>
@@ -147,23 +152,67 @@
         renderFrame();
       }
 
+      /* Situação do painel: "checking" (consultando), "up" (no ar) ou "down" (fora do ar). */
+      let panel = "checking";
+
       function renderFrame() {
-        var wrap = document.getElementById("statsFrame");
-        var note = document.getElementById("statsNote");
-        if (UMAMI_SHARE_URL) {
-          note.style.display = "";
-          wrap.innerHTML =
-            '<iframe src="' + UMAMI_SHARE_URL + '" ' +
-            'title="' + t("stats.title") + '" ' +
-            'loading="lazy" allowfullscreen></iframe>';
-        } else {
-          note.style.display = "none";
-          wrap.innerHTML =
-            '<div class="stats-setup">' +
-            '<h2>' + t("stats.setup.title") + '</h2>' +
-            '<p>' + t("stats.setup.body") + '</p>' +
-            '</div>';
+        const wrap = document.getElementById("statsFrame");
+        const state = UMAMI_SHARE_URL ? panel : "setup";
+        /* Some sem liberar o espaço, para a página não pular. */
+        document.getElementById("statsNote").style.visibility = state === "up" ? "" : "hidden";
+
+        if (state === "up") {
+          /* Trocar de idioma não recarrega o painel. */
+          const frame = wrap.querySelector("iframe") || document.createElement("iframe");
+          frame.title = t("stats.title");
+          if (!frame.isConnected) {
+            frame.src = UMAMI_SHARE_URL;
+            frame.allowFullscreen = true;
+            wrap.replaceChildren(frame);
+          }
+          return;
         }
+
+        wrap.innerHTML =
+          '<div class="stats-setup">' +
+          '<h2>' + t("stats." + state + ".title") + '</h2>' +
+          '<p>' + t("stats." + state + ".body") + '</p>' +
+          '</div>';
+        if (state === "down") wrap.firstElementChild.append(downActions());
+      }
+
+      function downActions() {
+        const actions = document.createElement("div");
+        const retry = document.createElement("button");
+        const open = document.getElementById("statsOpen").cloneNode(true);
+        actions.className = "stats-actions";
+        retry.type = "button";
+        retry.className = "btn btn--solid";
+        retry.textContent = t("stats.retry");
+        retry.addEventListener("click", function () { checkPanel(true); });
+        open.removeAttribute("id");
+        open.className = "btn btn--ghost";
+        actions.append(retry, open);
+        return actions;
+      }
+
+      /* Pergunta ao Umami se ele está no ar. Sem isso, uma falha do servidor
+         aparece como um quadro vazio, sem explicação. */
+      async function checkPanel(byUser) {
+        const limit = new AbortController();
+        const timer = setTimeout(function () { limit.abort(); }, 10000);
+        /* Quem clicou em "Tentar de novo" precisa ver que houve uma tentativa. */
+        const pause = new Promise(function (done) { setTimeout(done, byUser ? 700 : 0); });
+        panel = "checking";
+        renderFrame();
+        const up = await fetch(new URL("/api/heartbeat", UMAMI_SHARE_URL), {
+          cache: "no-store", signal: limit.signal
+        }).then(function (res) { return res.ok; }, function () { return false; });
+        clearTimeout(timer);
+        await pause;
+        panel = up ? "up" : "down";
+        renderFrame();
+        if (byUser && !up) document.querySelector("#statsFrame button").focus();
       }
 
       function setLang(next) {
@@ -188,7 +237,9 @@
         burger.setAttribute("aria-expanded", String(open));
       });
 
+      document.getElementById("statsOpen").href = UMAMI_SHARE_URL;
       applyI18n();
+      if (UMAMI_SHARE_URL) checkPanel(false);
     })();
   </script>
 </body>

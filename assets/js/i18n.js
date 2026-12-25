@@ -207,8 +207,8 @@ const I18N = {
     "cta.how.t": "Como ingressar",
     "cta.how.d": "Acompanhe as formas de ingresso da UNIPAMPA e fale com a gente pelos canais oficiais do curso.",
     "cta.btn.contact": "Falar com o curso",
-    "cta.btn.insta": "Seguir no Instagram",
     "cta.btn.city": "Conhecer Alegrete",
+    "cta.social": "Siga o BIA nas redes sociais",
 
     "footer.tagline": "Bacharelado em Inteligência Artificial · Universidade Federal do Pampa · Campus Alegrete",
     "footer.links": "Links",
@@ -432,8 +432,8 @@ const I18N = {
     "cta.how.t": "Cómo ingresar",
     "cta.how.d": "Sigue las formas de ingreso de la UNIPAMPA y habla con nosotros por los canales oficiales del curso.",
     "cta.btn.contact": "Hablar con el curso",
-    "cta.btn.insta": "Seguir en Instagram",
     "cta.btn.city": "Conocer Alegrete",
+    "cta.social": "Sigue al BIA en las redes sociales",
 
     "footer.tagline": "Licenciatura en Inteligencia Artificial · Universidad Federal del Pampa · Campus Alegrete",
     "footer.links": "Enlaces",
@@ -657,8 +657,8 @@ const I18N = {
     "cta.how.t": "How to apply",
     "cta.how.d": "Follow UNIPAMPA's admission paths and reach out through the program's official channels.",
     "cta.btn.contact": "Contact the program",
-    "cta.btn.insta": "Follow on Instagram",
     "cta.btn.city": "Discover Alegrete",
+    "cta.social": "Follow BIA on social media",
 
     "footer.tagline": "Bachelor's in Artificial Intelligence · Federal University of Pampa · Alegrete Campus",
     "footer.links": "Links",

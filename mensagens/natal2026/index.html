@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feliz Natal 2026 · BIA · UNIPAMPA</title>
+  <meta name="description" content="A turma do Bacharelado em Inteligência Artificial (BIA) da UNIPAMPA preparou um presente de Natal: uma apresentação em 3D com a banda do Pampa, o clipe e um cartão para enviar.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://bia-unipampa.github.io/mensagens/natal2026/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://bia-unipampa.github.io/mensagens/natal2026/">
+  <meta property="og:title" content="Feliz Natal, meu Pampa! Um presente da turma do BIA">
+  <meta property="og:description" content="Abra o presente e a banda do Pampa salta da caixa: CapivAI na gaita, Tatu no bumbo, Ema na guitarra, Veado-campeiro no baixo e Gambá no teclado.">
+  <meta property="og:image" content="https://bia-unipampa.github.io/mensagens/natal2026/midia/20261225_1446_natal_bia_capa.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="A banda do Pampa em um galpão enfeitado para o Natal.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&amp;family=Manrope:wght@400;500;700;800&amp;display=swap">
+  <link rel="stylesheet" href="natal.css">
+
+  <script type="importmap">
+    {
+      "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" },
+      "integrity": { "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js": "sha384-8/hf5tabFfIo0BPku31TKUvGIKpWGYaMwNtlSNqNyZzXgZCMd4lnOGWbJElML9dv" }
+    }
+  </script>
+  <script defer src="letra.js"></script>
+  <script defer src="pagina.js"></script>
+  <script defer src="https://stats-bia.iotedu.org/script.js" data-website-id="42daa7a0-8da8-4c04-96aa-3e7dc8e12986"></script>
+</head>
+<body>
+  <a class="pular" href="#clipe">Pular a apresentação e ir para o clipe</a>
+
+  <header class="topo">
+    <a class="marca" href="../../index.html" aria-label="BIA, página inicial do curso">
+      <svg class="marca__rede" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M8 9 16 16M24 7 16 16M25 22 16 16M9 24 16 16M8 9 24 7M25 22 9 24" /><circle cx="8" cy="9" r="3" /><circle cx="24" cy="7" r="2.4" /><circle cx="25" cy="22" r="3" /><circle cx="9" cy="24" r="2.6" /><circle cx="16" cy="16" r="2.2" /></svg>
+      <span>BIA</span>
+    </a>
+    <nav class="topo__links" aria-label="Nesta página">
+      <a href="#clipe">Clipe</a>
+      <a href="#cartao">Cartão</a>
+      <a href="#curso">O curso</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="palco" id="show" aria-label="Apresentação de Natal em 3D" data-estado="capa">
+      <img class="palco__espera" src="midia/20261225_1606_natal_bia_presente.webp" width="1000" height="1000" fetchpriority="high" alt="Um presente vermelho com laço dourado. A CapivAI, uma capivara de chapéu de gaúcho, ergue a tampa e espia para fora.">
+      <canvas class="palco__mundo" id="mundo" aria-hidden="true"></canvas>
+      <div class="palco__veu" aria-hidden="true"></div>
+
+      <div class="capa" id="capa">
+        <h1 class="capa__titulo">Feliz Natal, meu Pampa!</h1>
+        <p class="capa__texto">A turma do Bacharelado em Inteligência Artificial (BIA) da UNIPAMPA preparou um presente para você e sua família. Abra: tem banda dentro.</p>
+        <div class="acoes" id="abrir" hidden>
+          <button class="botao botao--cheio" type="button" id="abrir-som">Abrir o presente</button>
+          <button class="botao" type="button" id="abrir-mudo">Abrir sem som</button>
+        </div>
+        <noscript><p class="capa__texto">Ative o JavaScript para abrir o presente em 3D. O clipe e o cartão estão logo abaixo.</p></noscript>
+      </div>
+
+      <div class="canto" id="canto" aria-hidden="true">
+        <p class="canto__verso" id="verso"></p>
+        <p class="canto__credito" id="credito"></p>
+      </div>
+
+      <div class="recado" id="recado">
+        <h2 class="recado__titulo">Que 2027 chegue cheio de curiosidade, boas descobertas e coragem para aprender coisas novas.</h2>
+        <p class="recado__assina">Turma do Bacharelado em Inteligência Artificial (BIA), UNIPAMPA, Campus Alegrete</p>
+        <div class="acoes">
+          <button class="botao botao--cheio" type="button" id="de-novo">Ver de novo</button>
+          <a class="botao" href="#clipe">Assistir ao clipe</a>
+        </div>
+      </div>
+
+      <div class="controles" id="controles">
+        <div class="controles__botoes" role="group" aria-label="Controles da apresentação">
+          <button class="tecla tecla--cena" type="button" id="anterior" aria-label="Cena anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.4v14H6zM19 5v14L9.4 12z" /></svg></button>
+          <button class="tecla" type="button" id="tocar" aria-label="Pausar"><svg class="so-pausado" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8L19.4 12z" /></svg><svg class="so-tocando" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 5h3.8v14H6.6zM13.6 5h3.8v14h-3.8z" /></svg></button>
+          <button class="tecla tecla--cena" type="button" id="proximo" aria-label="Próxima cena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.6 5H18v14h-2.4zM5 5v14l9.6-7z" /></svg></button>
+          <button class="tecla" type="button" id="som" aria-label="Som" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2h3.6L12.4 5v14l-4.8-4.2H4z" /><path class="so-com-som traco" d="M15.4 8.8a4.6 4.6 0 0 1 0 6.4M17.9 6.2a8.2 8.2 0 0 1 0 11.6" /><path class="so-mudo traco" d="m15.6 9.4 5.2 5.2M20.8 9.4l-5.2 5.2" /></svg></button>
+          <button class="tecla" type="button" id="tela-cheia" aria-label="Tela cheia" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="traco" d="M5 9.4V5h4.4M14.6 5H19v4.4M19 14.6V19h-4.4M9.4 19H5v-4.4" /></svg></button>
+        </div>
+        <div class="capitulos" id="capitulos" role="group" aria-label="Cenas da apresentação"></div>
+      </div>
+
+      <audio id="musica" src="midia/20261225_1446_natal_bia_musica.m4a" preload="none"></audio>
+    </section>
+
+    <section class="clipe" id="clipe" aria-labelledby="clipe-titulo">
+      <div class="largura">
+        <h2 class="titulo" id="clipe-titulo">O Natal do Pampa tem banda</h2>
+        <p class="clipe__texto">A CapivAI abre a gaita, o Tatu assume o bumbo, a Ema puxa a guitarra, o Veado-campeiro segura o baixo e o Gambá, no teclado, não deixa ninguém só.</p>
+        <video class="clipe__video" id="video" controls playsinline preload="none" width="1280" height="720" poster="midia/20261225_1446_natal_bia_capa.webp" aria-label="Clipe Feliz Natal, Meu Pampa">
+          <source src="midia/20261225_1446_natal_bia_clipe_720p.mp4" type="video/mp4">
+          <track kind="captions" srclang="pt-BR" label="Português" src="midia/20261225_1446_natal_bia_letra.vtt">
+        </video>
+        <p class="clipe__redes">O clipe também está no <a href="https://www.instagram.com/bia.unipampa/reel/DhYXBGoyCAs/" target="_blank" rel="noopener">Instagram</a>, no <a href="https://www.tiktok.com/@bia.unipampa/video/7723303305484569874" target="_blank" rel="noopener">TikTok</a> e no <a href="https://youtu.be/8laBgiA6jIM" target="_blank" rel="noopener">YouTube</a>.</p>
+
+        <h3 class="letra__titulo">Cante junto</h3>
+        <p class="letra__dica">Toque em um verso para ouvir o clipe a partir dele.</p>
+        <div class="letra" id="letra">
+          <div class="estrofe">
+            <h4>CapivAI, na gaita</h4>
+            <ul>
+              <li><button type="button" data-tempo="4.96">Eu abro a gaita no meio do galpão,</button></li>
+              <li><button type="button" data-tempo="8.38">Natal no Pampa é calor no coração!</button></li>
+            </ul>
+          </div>
+          <div class="estrofe">
+            <h4>Tatu, no bumbo</h4>
+            <ul>
+              <li><button type="button" data-tempo="11.88">Eu bato o bumbo, o galpão fica de pé,</button></li>
+              <li><button type="button" data-tempo="15.29">Tem cuca de uva na mesa e tem café!</button></li>
+            </ul>
+          </div>
+          <div class="estrofe">
+            <h4>Toda a banda</h4>
+            <ul>
+              <li><button type="button" data-tempo="18.67">Feliz Natal, meu Pampa, vem cantar!</button></li>
+              <li><button type="button" data-tempo="22.08">A gaita chama o povo pra dançar!</button></li>
+              <li><button type="button" data-tempo="25.5">No céu do campo, a estrela vai brilhar!</button></li>
+              <li><button type="button" data-tempo="28.96">Feliz Natal, meu Pampa, vem cantar!</button></li>
+            </ul>
+          </div>
+          <div class="estrofe">
+            <h4>Ema, na guitarra</h4>
+            <ul>
+              <li><button type="button" data-tempo="32.38">Minha guitarra faz festa até no céu,</button></li>
+              <li><button type="button" data-tempo="35.46">A estrela desce e me pousa no chapéu!</button></li>
+            </ul>
+          </div>
+          <div class="estrofe">
+            <h4>Veado-campeiro, no baixo</h4>
+            <ul>
+              <li><button type="button" data-tempo="39.12">Eu toco o baixo e a alegria vem atrás,</button></li>
+              <li><button type="button" data-tempo="42.67">Natal é mesa com gente, amor e paz!</button></li>
+            </ul>
+          </div>
+          <div class="estrofe">
+            <h4>Gambá, no teclado</h4>
+            <ul>
+              <li><button type="button" data-tempo="45.88">No meu teclado eu não deixo ninguém só,</button></li>
+              <li><button type="button" data-tempo="49.25">Vovô dançando nos braços da vovó!</button></li>
+            </ul>
+          </div>
+          <div class="estrofe">
+            <h4>Toda a banda</h4>
+            <ul>
+              <li><button type="button" data-tempo="52.96">Feliz Natal, meu Pampa, vem cantar!</button></li>
+              <li><button type="button" data-tempo="56.42">A gaita chama o povo pra dançar!</button></li>
+              <li><button type="button" data-tempo="59.83">No céu do campo, a estrela vai brilhar!</button></li>
+              <li><button type="button" data-tempo="63.21">Feliz Natal, meu Pampa, vem cantar!</button></li>
+            </ul>
+          </div>
+          <div class="estrofe">
+            <h4>Toda a turma</h4>
+            <ul>
+              <li><button type="button" data-tempo="67.79">Um Feliz Natal inesquecível da turma do Pampa!</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="postal" id="cartao" aria-labelledby="postal-titulo">
+      <div class="largura postal__grade">
+        <div class="postal__texto">
+          <h2 class="titulo" id="postal-titulo">Um cartão para quem você gosta</h2>
+          <p>A foto da banda vem na frente e o recado da turma, no verso. Vire o cartão, baixe a imagem ou envie este presente para alguém.</p>
+          <div class="acoes">
+            <button class="botao botao--cheio" type="button" id="virar" aria-pressed="false" aria-controls="folha">Virar o cartão</button>
+            <a class="botao" href="midia/20261225_1446_natal_bia_cartao.jpg" download="feliz_natal_2026_bia.jpg">Baixar a imagem</a>
+            <a class="botao" id="whatsapp" href="https://wa.me/?text=O%20Natal%20do%20Pampa%20tem%20banda!%20A%20turma%20do%20BIA%2C%20da%20UNIPAMPA%2C%20preparou%20um%20presente%20para%20voc%C3%AA%3A%20https%3A%2F%2Fbia-unipampa.github.io%2Fmensagens%2Fnatal2026%2F" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+            <button class="botao" type="button" id="compartilhar" hidden>Compartilhar</button>
+          </div>
+        </div>
+        <div class="cartao" id="folha">
+          <div class="cartao__folha">
+            <div class="cartao__frente">
+              <img src="midia/20261225_1446_natal_bia_foto.webp" width="1280" height="714" loading="lazy" alt="A banda do Pampa em um galpão enfeitado para o Natal: Gambá no teclado, Ema na guitarra, CapivAI na gaita, Veado-campeiro no baixo e Tatu na bateria.">
+            </div>
+            <div class="cartao__verso">
+              <div class="cartao__recado">
+                <p>Natal é mesa com gente, amor e paz. É gaita aberta no galpão, cuca de uva na mesa, café passado na hora e estrela brilhando no céu do campo.</p>
+                <p>Desejamos a você e à sua família um Natal de abraço apertado e um 2027 de portas abertas para aprender, criar e sonhar grande.</p>
+                <p class="cartao__assina">Turma do BIA, UNIPAMPA</p>
+              </div>
+              <div class="cartao__destino" aria-hidden="true">
+                <svg class="cartao__selo" viewBox="0 0 90 108"><path class="selo__papel" d="M5 0a5 5 0 0 0 10 0h10a5 5 0 0 0 10 0h20a5 5 0 0 0 10 0h10a5 5 0 0 0 10 0h5v9a5 5 0 0 0 0 10v10a5 5 0 0 0 0 10v10a5 5 0 0 0 0 10v10a5 5 0 0 0 0 10v10a5 5 0 0 0 0 10v9h-5a5 5 0 0 0-10 0H65a5 5 0 0 0-10 0H35a5 5 0 0 0-10 0H15a5 5 0 0 0-10 0H0v-9a5 5 0 0 0 0-10V79a5 5 0 0 0 0-10V59a5 5 0 0 0 0-10V39a5 5 0 0 0 0-10V19a5 5 0 0 0 0-10V0z" /><path class="selo__noite" d="M10 10h70v88H10z" /><path class="selo__campo" d="M10 82c14-9 26-9 36-4s22 5 34-3v23H10z" /><path class="selo__estrela" d="m45 24 5.6 12.8 13.9 1.3-10.5 9.2 3.1 13.6L45 53.7l-12.1 7.2 3.1-13.6-10.5-9.2 13.9-1.3z" /><text x="45" y="93" text-anchor="middle">2026</text></svg>
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="convite" id="curso" aria-labelledby="convite-titulo">
+      <div class="largura">
+        <h2 class="titulo" id="convite-titulo">Esta turma tem lugar para você</h2>
+        <p class="convite__texto">O clipe, a música e os personagens foram criados com inteligência artificial. No BIA você aprende como ela funciona por dentro e a usá-la com responsabilidade, em uma universidade pública, gratuita e com sotaque do Pampa.</p>
+        <div class="acoes">
+          <a class="botao botao--ouro" href="../../index.html">Conhecer o curso</a>
+          <a class="botao botao--claro" href="../../feito-com-ia/index.html">Ver o que fazemos com IA</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="largura rodape__linha">
+      <p>Bacharelado em Inteligência Artificial (BIA), Universidade Federal do Pampa, Campus Alegrete.</p>
+      <p><a href="https://www.instagram.com/bia.unipampa/" target="_blank" rel="noopener">@bia.unipampa no Instagram</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -123,20 +123,23 @@
 
   const cena = { mundo: null, tempo: 3, visivel: true, densidade: 1, lentos: 0, pose: null };
   const arrasto = { x: 0, y: 0, de: null };
+  const nitidez = () => Math.min(window.devicePixelRatio || 1, 2);
 
   function medir() {
     if (!cena.mundo) return;
     const { clientWidth: w, clientHeight: h } = palco;
-    cena.mundo.redimensionar(w, h, Math.min(window.devicePixelRatio || 1, 2) * cena.densidade);
+    cena.mundo.redimensionar(w, h, nitidez() * cena.densidade);
     cena.pose = null;
   }
 
-  /* Em aparelhos mais lentos, baixa a resolução aos poucos até a cena fluir. */
+  /* Em aparelhos mais lentos, baixa a resolução aos poucos até a cena fluir, mas nunca
+     a menos de 0,75 ponto por pixel da página: dali para baixo, a imagem borra. */
   function aliviar(dt) {
     cena.lentos = dt > 0.026 ? cena.lentos + 1 : Math.max(cena.lentos - 1, 0);
-    if (cena.lentos < 24 || cena.densidade <= 0.5) return;
+    const menor = cena.densidade - 0.125;
+    if (cena.lentos < 24 || menor < Math.max(0.5, 0.75 / nitidez())) return;
     cena.lentos = 0;
-    cena.densidade -= 0.125;
+    cena.densidade = menor;
     medir();
   }
 
@@ -324,14 +327,24 @@
 
   /* ================= clipe ================= */
 
+  async function assistir(inicio) {
+    video.currentTime = inicio;
+    video.play().catch(() => {});
+    /* Em tela cheia só a apresentação aparece: é preciso sair para ver o clipe. */
+    if (document.fullscreenElement) await document.exitFullscreen();
+    video.scrollIntoView({ block: "center" });
+  }
+
   function ligarClipe() {
     const linhas = [...document.querySelectorAll("#letra button")];
     $("letra").addEventListener("click", (e) => {
       const linha = e.target.closest("button");
-      if (!linha) return;
-      video.currentTime = Number(linha.dataset.tempo);
-      video.play().catch(() => {});
-      video.scrollIntoView({ block: "center" });
+      if (linha) assistir(Number(linha.dataset.tempo));
+    });
+    $("ver-clipe").addEventListener("click", (e) => {
+      e.preventDefault();
+      assistir(0);
+      video.focus({ preventScroll: true });
     });
     video.addEventListener("play", () => relogio.andando && andar(false));
     video.addEventListener("timeupdate", () => {
@@ -347,7 +360,6 @@
     const virar = () => {
       const virado = cartao.classList.toggle("cartao--virado");
       $("virar").setAttribute("aria-pressed", String(virado));
-      $("virar").textContent = virado ? "Ver a foto" : "Virar o cartão";
     };
     $("virar").addEventListener("click", virar);
     cartao.addEventListener("click", virar);
@@ -386,6 +398,11 @@
     else carregar();
   };
   const quandoDer = window.requestIdleCallback || ((f) => setTimeout(f, 200));
-  if (document.readyState === "complete") quandoDer(comecar);
-  else window.addEventListener("load", () => quandoDer(comecar));
+  /* A maquete espera a página terminar de carregar, mas não para sempre: um recurso
+     externo emperrado (a contagem de visitas, por exemplo) não pode segurar o show. */
+  new Promise((ok) => {
+    if (document.readyState === "complete") ok();
+    window.addEventListener("load", ok);
+    setTimeout(ok, 3000);
+  }).then(() => quandoDer(comecar));
 })();

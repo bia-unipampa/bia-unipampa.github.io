@@ -421,6 +421,8 @@
     const VIVOS = 4;
     const inst = repetida(new T.CapsuleGeometry(0.035, 0.3, 3, 6), new T.MeshBasicMaterial({ toneMapped: false }), RISCOS * VIVOS, false);
     const cor = new T.Color();
+    /* A cor existe desde já: se viesse só com o primeiro fogo, o shader seria refeito no meio do show. */
+    inst.setColorAt(0, cor);
     const Y = new T.Vector3(0, 1, 0);
     const peca = new T.Object3D();
     const rumo = Array.from({ length: RISCOS }, (_, i) => {

@@ -250,6 +250,20 @@
     await Promise.all(prontas);
   }
 
+  /* Desenha cada peça uma vez, com a tela ainda escondida. Assim formas, texturas e sombras
+     já estão na placa de vídeo quando a peça estreia, e o show não engasga. */
+  async function ensaiar(renderer, pecas, camera, cena3d, respiro) {
+    const antes = [];
+    cena3d.traverse((o) => antes.push([o, o.visible, o.frustumCulled]));
+    for (const peca of pecas) {
+      await respiro();
+      pecas.forEach((x) => (x.visible = false));
+      peca.traverse((o) => Object.assign(o, { visible: true, frustumCulled: false }));
+      renderer.render(cena3d, camera);
+    }
+    antes.forEach(([o, visible, frustumCulled]) => Object.assign(o, { visible, frustumCulled }));
+  }
+
   /* Monta a maquete em passos curtos e devolve os comandos quando a banda está pronta. */
   Natal.criarMundo = async (T, canvas, { leve = false } = {}) => {
     const O = Natal.criarOficina(T, { detalhe: leve ? 1.25 : 1 });
@@ -269,7 +283,9 @@
     cena3d.add(luz.grupo, presente.grupo, raiz);
     atualizarCenario(pecas, { ...lerCena(-1, 0, 0), camera: [0, 3, 20] });
     const [banda, ...outras] = raiz.children;
-    await compilar(renderer, [presente.grupo, luz.mancha, ...banda.children, ...outras], camera.camera, cena3d, O.respiro);
+    const elenco = [presente.grupo, luz.mancha, ...banda.children, ...outras];
+    await compilar(renderer, elenco, camera.camera, cena3d, O.respiro);
+    await ensaiar(renderer, elenco, camera.camera, cena3d, O.respiro);
 
     function desenhar({ t, relogio, dt = 0, arrasto = { x: 0, y: 0 } }) {
       const cena = lerCena(t, relogio, dt);

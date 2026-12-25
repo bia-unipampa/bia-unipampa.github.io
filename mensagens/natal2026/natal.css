@@ -197,11 +197,6 @@ a {
   transition: background-color 0.18s, color 0.18s, border-color 0.18s, transform 0.18s;
 }
 
-.botao:hover {
-  background: var(--tinta);
-  color: var(--branco);
-}
-
 .botao:active {
   transform: translateY(2px);
 }
@@ -210,11 +205,6 @@ a {
   border-color: var(--vermelho);
   background: var(--vermelho);
   color: var(--branco);
-}
-
-.botao--cheio:hover {
-  border-color: var(--vermelho-escuro);
-  background: var(--vermelho-escuro);
 }
 
 .botao--cheio[aria-busy="true"] {
@@ -226,20 +216,33 @@ a {
   background: var(--ouro);
 }
 
-.botao--ouro:hover {
-  border-color: var(--branco);
-  background: var(--branco);
-  color: var(--tinta);
-}
-
 .botao--claro {
   border-color: var(--creme);
   color: var(--creme);
 }
 
-.botao--claro:hover {
-  background: var(--creme);
-  color: var(--tinta);
+/* Só onde há ponteiro de verdade: no toque, o realce ficaria preso no botão. */
+@media (hover: hover) {
+  .botao:hover {
+    background: var(--tinta);
+    color: var(--branco);
+  }
+
+  .botao--cheio:hover {
+    border-color: var(--vermelho-escuro);
+    background: var(--vermelho-escuro);
+  }
+
+  .botao--ouro:hover {
+    border-color: var(--branco);
+    background: var(--branco);
+    color: var(--tinta);
+  }
+
+  .botao--claro:hover {
+    background: var(--creme);
+    color: var(--tinta);
+  }
 }
 
 /* ================= palco ================= */
@@ -465,9 +468,11 @@ a {
   display: none;
 }
 
-.tecla:hover {
-  background: var(--tinta);
-  color: var(--branco);
+@media (hover: hover) {
+  .tecla:hover {
+    background: var(--tinta);
+    color: var(--branco);
+  }
 }
 
 .tecla svg {
@@ -672,7 +677,8 @@ a {
     font-size: min(3.1cqw, 1.5rem);
   }
 
-  .palco[data-estado="fim"] .controles {
+  /* No fim, os comandos saem da frente do globo, salvo para quem está no teclado. */
+  .palco[data-estado="fim"] .controles:not(:has(:focus-visible)) {
     display: none;
   }
 
@@ -690,6 +696,7 @@ a {
 
 /* Sem WebGL, a foto da banda ocupa o lugar da maquete. */
 .palco--foto .palco__espera {
+  max-width: calc(100cqw - 2 * var(--lado));
   object-fit: cover;
   border-radius: 0.75rem;
 }
@@ -730,7 +737,8 @@ a {
 
 .clipe__video {
   display: block;
-  width: 100%;
+  /* Nunca mais alto que a janela, para os comandos do vídeo ficarem à vista. */
+  width: min(100%, (100svh - 2rem) * 16 / 9);
   height: auto;
   aspect-ratio: 16 / 9;
   margin-top: clamp(1.8rem, 4vw, 3rem);
@@ -855,13 +863,13 @@ a {
   display: grid;
   align-content: center;
   gap: 0.8rem;
-  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  font-size: clamp(1rem, 4.9vw, 1.125rem);
   line-height: 1.5;
 }
 
 .cartao__assina {
   color: var(--vermelho);
-  font: 400 1.6em/1.2 var(--titulo);
+  font: 400 1.4em/1.2 var(--titulo);
 }
 
 .cartao__destino {
@@ -901,7 +909,24 @@ a {
   fill: var(--ouro);
 }
 
+/* No celular, os botões preenchem a linha em vez de formar degraus. */
+@media (max-width: 40rem) {
+  .postal .botao,
+  .convite .botao {
+    flex: 1 1 auto;
+    padding-inline: 0.6rem;
+  }
+}
+
 @media (min-width: 40rem) {
+  .cartao__recado {
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+  }
+
+  .cartao__assina {
+    font-size: 1.6em;
+  }
+
   .cartao__folha {
     aspect-ratio: 3 / 2;
   }
@@ -950,6 +975,11 @@ a {
   background: var(--tinta);
   color: #c9dccf;
   font-size: 1rem;
+}
+
+.rodape a {
+  display: inline-block;
+  padding-block: 0.25rem;
 }
 
 .rodape__linha {

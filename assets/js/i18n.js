@@ -52,6 +52,9 @@ const I18N = {
     "nav.team": "Realização",
     "nav.cta": "Quero estudar",
 
+    "xmas.title": "Feliz Natal!",
+    "xmas.go": "Abra o presente do BIA",
+
     "hero.badge": "Bacharelado · UNIPAMPA · Campus Alegrete-RS",
     "hero.title1": "O curso de IA mais",
     "hero.title2": "disruptivo",
@@ -277,6 +280,9 @@ const I18N = {
     "nav.team": "Realización",
     "nav.cta": "Quiero estudiar",
 
+    "xmas.title": "¡Feliz Navidad!",
+    "xmas.go": "Abre el regalo del BIA (en portugués)",
+
     "hero.badge": "Licenciatura · UNIPAMPA · Campus Alegrete-RS",
     "hero.title1": "El curso de IA más",
     "hero.title2": "disruptivo",
@@ -501,6 +507,9 @@ const I18N = {
     "nav.partners": "Partners",
     "nav.team": "Behind it",
     "nav.cta": "Apply",
+
+    "xmas.title": "Merry Christmas!",
+    "xmas.go": "Open BIA's gift (in Portuguese)",
 
     "hero.badge": "Bachelor's · UNIPAMPA · Alegrete-RS Campus",
     "hero.title1": "Brazil's most",
